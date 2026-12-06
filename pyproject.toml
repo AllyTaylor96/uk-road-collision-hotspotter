@@ -1,0 +1,113 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uk-road-collision-hotspotter"
+version = "0.1.0"
+description = "Geospatial ML pipeline for UK road junction risk scoring and collision severity prediction using DfT STATS19 data."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Alasdair Taylor", email = "allytaylor@hotmail.co.uk" }
+]
+keywords = ["machine-learning", "geospatial", "road-safety", "lightgbm", "h3", "dft", "stats19"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    # Data Ingestion & Validation
+    "httpx>=0.27.0",
+    "polars>=1.9.0",
+    "duckdb>=1.1.0",
+    "pandera[polars]>=0.20.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "pyyaml>=6.0.2",
+
+    # Geospatial & Feature Engineering
+    "h3>=4.1.0",
+    "geopandas>=1.0.0",
+    "shapely>=2.0.0",
+    "pyproj>=3.6.0",
+    "holidays>=0.58", # UK bank holidays
+
+    # Modeling, Tuning & Explainability
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.5.0",
+    "optuna>=4.0.0",
+    "shap>=0.46.0",
+    "mlflow>=2.16.0",
+
+    # Serving & CLI
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.31.0",
+    "typer>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    "pre-commit>=3.8.0",
+]
+notebooks = [
+    "jupyterlab>=4.2.0",
+    "ipykernel>=6.29.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "folium>=0.17.0", # Interactive H3 map plotting
+]
+
+[project.scripts]
+hotspotter = "uk_road_collision_hotspotter.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uk_road_collision_hotspotter"]
+
+# --- Linting & Formatting (Ruff) ---
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort (import sorting)
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "NPY", # numpy-specific rules
+    "PD",  # pandas-vet
+]
+ignore = ["E501"] # Line length handled by formatter
+
+[tool.ruff.lint.isort]
+known-first-party = ["uk_road_collision_hotspotter"]
+
+# --- Testing (Pytest) ---
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -q --strict-markers"
+markers = [
+    "slow: marks tests as slow (e.g. downloading sample DfT files)",
+    "leakage: marks tests specifically verifying zero temporal data leakage",
+]
+
+# --- Type Checking (Mypy) ---
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+

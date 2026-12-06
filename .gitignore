@@ -221,3 +221,35 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project specific stuff ---
+# Data & Geospatial Artifacts
+data/
+*.parquet
+*.csv
+*.geojson
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+
+# --- Experiment Tracking & Model Binaries ---
+mlruns/
+mlartifacts/
+mlflow.db
+*.pkl
+*.joblib
+*.onnx
+*.txt        # Optional: if LightGBM saves model text dumps, remove if tracking .txt docs
+!requirements*.txt
+
+# --- Caching & Tooling ---
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
