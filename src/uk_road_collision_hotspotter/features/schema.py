@@ -1,9 +1,4 @@
-"""Polars data contracts for feature extraction.
-
-The schemas deliberately describe each dataset boundary rather than every
-intermediate expression. Additional columns are allowed at most boundaries so
-new source fields and exploratory features do not require a schema migration.
-"""
+"""Polars data I/O contracts for feature extraction."""
 
 from collections.abc import Mapping
 
