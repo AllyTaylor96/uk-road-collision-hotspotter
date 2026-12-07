@@ -1,0 +1,14 @@
+# Feature configuration for UK road collision hotspotter
+
+# H3 spatial resolution for indexing of collision hotspots
+# H3 resolution = 9 would result in H3 cells of ~175 meters across
+h3_resolution: 9
+
+# Prediction period for forecasting collision hotspots
+prediction_period: 1mo
+
+# Historical windows for collision data aggregation
+history_windows: [6mo, 12mo, 36mo]
+
+# Minimum exposure threshold for including collision data
+minimum_exposure: 1.0
