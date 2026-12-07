@@ -24,7 +24,7 @@ class CollisionSchema(pa.DataFrameModel):
 
     class Config:
         strict = False  # Allow extra DfT metadata columns without failing validation
-        coerce = True   # Coerce string/numeric types cleanly during CSV parsing
+        coerce = True  # Coerce string/numeric types cleanly during CSV parsing
 
 
 def validate_collisions(df: pl.DataFrame) -> pl.DataFrame:
@@ -43,4 +43,3 @@ def validate_collisions(df: pl.DataFrame) -> pl.DataFrame:
     df = df.filter(pl.col("latitude").is_not_null() & pl.col("longitude").is_not_null())
 
     return CollisionSchema.validate(df)
-

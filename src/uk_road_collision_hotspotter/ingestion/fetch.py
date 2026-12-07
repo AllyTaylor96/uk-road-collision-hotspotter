@@ -62,7 +62,9 @@ def ingest_year(year: int, data_dir: Path = Path("data"), force: bool = False) -
 
 @app.command()
 def run(
-    years: list[int] = typer.Option([2022, 2023, 2024, 2025], help="Years of STATS19 data to ingest"),
+    years: list[int] = typer.Option(
+        [2022, 2023, 2024, 2025], help="Years of STATS19 data to ingest"
+    ),
     data_dir: Path = typer.Option(Path("data"), help="Base directory for data artifacts"),
     force: bool = typer.Option(False, help="Force re-download even if cached CSV exists"),
 ) -> None:
@@ -76,4 +78,3 @@ def run(
 
 if __name__ == "__main__":
     app()
-

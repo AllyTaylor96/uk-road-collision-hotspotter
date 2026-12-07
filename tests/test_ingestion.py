@@ -15,21 +15,21 @@ def valid_collision_df() -> pl.DataFrame:
     return pl.DataFrame(
         [
             pl.Series("collision_index", ["20240100001", "20240100002"]),
-            pl.Series("collision_year", [ 2024, 2024 ]),
+            pl.Series("collision_year", [2024, 2024]),
             pl.Series("longitude", [-4.4236, -0.1276]),  # Paisley & London
             pl.Series("latitude", [55.8456, 51.5072]),
-            pl.Series("collision_severity", [ 2, 3 ]),     # 2 = Serious, 3 = Slight
-            pl.Series("number_of_vehicles", [ 2, 1 ]),
-            pl.Series("number_of_casualties", [ 1, 1 ]),
+            pl.Series("collision_severity", [2, 3]),  # 2 = Serious, 3 = Slight
+            pl.Series("number_of_vehicles", [2, 1]),
+            pl.Series("number_of_casualties", [1, 1]),
             pl.Series("date", ["15/03/2024", "16/03/2024"]),
-            pl.Series("day_of_week", [ 6, 7 ]),            # 1 = Sunday .. 7 = Saturday
+            pl.Series("day_of_week", [6, 7]),  # 1 = Sunday .. 7 = Saturday
             pl.Series("time", ["14:30", "08:15"]),
-            pl.Series("road_type", [ 3, 6 ]),              # 3 = Dual carriageway, 6 = Single carriageway
-            pl.Series("speed_limit", [ 60, 30 ]),
-            pl.Series("junction_detail", [ 3, 0 ]),        # 3 = T junction, 0 = Not at junction
-            pl.Series("light_conditions", [ 1, 1 ]),       # 1 = Daylight
-            pl.Series("weather_conditions", [ 1, 2 ]),     # 1 = Fine, 2 = Raining
-            pl.Series("road_surface_conditions", [ 1, 2 ]),  # 1 = Dry, 2 = Wet or damp
+            pl.Series("road_type", [3, 6]),  # 3 = Dual carriageway, 6 = Single carriageway
+            pl.Series("speed_limit", [60, 30]),
+            pl.Series("junction_detail", [3, 0]),  # 3 = T junction, 0 = Not at junction
+            pl.Series("light_conditions", [1, 1]),  # 1 = Daylight
+            pl.Series("weather_conditions", [1, 2]),  # 1 = Fine, 2 = Raining
+            pl.Series("road_surface_conditions", [1, 2]),  # 1 = Dry, 2 = Wet or damp
         ]
     )
 
@@ -72,11 +72,11 @@ def test_validate_collisions_drops_null_coordinates(valid_collision_df: pl.DataF
 @pytest.mark.parametrize(
     ("bad_column", "bad_values"),
     [
-        ("latitude", [10.0, 51.5072]),          # Outside UK bounding box
-        ("longitude", [45.0, -0.1276]),         # Outside UK bounding box
-        ("collision_severity", [99, 3]),        # Invalid STATS19 severity code (must be 1, 2, 3)
-        ("day_of_week", [8, 7]),                # Invalid day code (must be 1..7)
-        ("number_of_vehicles", [0, 1]),         # Must be >= 1
+        ("latitude", [10.0, 51.5072]),  # Outside UK bounding box
+        ("longitude", [45.0, -0.1276]),  # Outside UK bounding box
+        ("collision_severity", [99, 3]),  # Invalid STATS19 severity code (must be 1, 2, 3)
+        ("day_of_week", [8, 7]),  # Invalid day code (must be 1..7)
+        ("number_of_vehicles", [0, 1]),  # Must be >= 1
         ("collision_index", ["DUP1", "DUP1"]),  # Primary key must be unique
     ],
 )
@@ -93,12 +93,11 @@ def test_validate_collisions_rejects_invalid_data(
 
 # --- Fetch & Parquet Pipeline Tests ---
 
+
 def test_build_dft_url() -> None:
     """URL builder formats official DfT STATS19 endpoints properly."""
     url = build_dft_url(table="collision", year=2024)
-    expected = (
-            "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2024.csv"
-    )
+    expected = "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2024.csv"
     assert url == expected
 
 
@@ -135,4 +134,3 @@ def test_download_csv_skips_when_cached(tmp_path: Path) -> None:
         result = download_csv("https://example.com", cached_file, force=False)
         assert result == cached_file
         mock_client.assert_not_called()
-
